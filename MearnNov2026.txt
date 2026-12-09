@@ -1,0 +1,282 @@
+----------------------HTML(Hyper Text Markup Language)--------------------
+
+1. Used to display contents on browser - Skeleton of webpage
+2. HTML Document Structure
+     <html>
+        <head>
+       meta tags : used to provide additiional information like title,style,script
+        </head>
+     <body>
+       contents should be displayed in browser
+     </body>
+     </html>
+3. HTML Elements :
+      - <tag-name> Content </tag-name>
+      - <tag-name>
+  - Block level elements : Starts on a new line
+                         : takes the entire width of the viewport
+  - Inline elements : starts in same line
+                    : only takes the width the content requires  
+                                         
+4. HTML Attributes : Contents along with the starting tag
+      - Attribute-name="value"
+      - Attribute-name
+5. Basic tags
+      - heading tags : h1-h6 tags    
+      - Paragraph tags : p tags  
+      - text formating tags : b tag, em tag, i tag, mark tag, s tag, sub tag, sup tag
+      - Link - a tag, Attributes - href, target
+      - List  - li tags
+        - Ordered List - ol tag
+        - Unordered List - ul tag
+        - Description List - dl tag, dt-dd tags
+      - Table : table, thead-tbody, tr, th-td
+      - Image : img tag, attributes - src, alt
+      - Video : video tag , attributes - autoplay, contols
+      - Embed data : iframe tag
+      - Forms : 
+      - Container tags - Have opening and closing tag
+                       - Can contain text or html elements (child components)
+                  eg :  div, section, article
+      - Semantic elements : These are HTML Tags that clearly describe the meaning and purpose of the content they contain
+                          Eg : Header,,main,sectionFooter
+
+
+
+
+                CSS - Cascading Style Sheet
+-----------------------------------------------------------------------   
+1. CSS - it is used to style (change colors, add space, layout creation, add animation, responsive webpage) and design html webpages (elements)       
+2. CSS Syntax : 
+    selector {
+      property:value
+    }             
+3. Ways to apply CSS to HTML Elements    
+  1. Inline CSS : inside HTML tags using "style" attribute - style="property:value"
+  2. Internal CSS : Using style tag
+  3. External CSS : using external CSS File & Link that File to HTML 
+
+4. Selectors : A CSS Selector is used to select or target html elements that you want to apply style
+   - Element selector : using tag name
+   - Unversal selector : used to select all elements in a html page - using * symbol
+   - ID Selector : used to select a unique element using its id - using # symbol
+   - Class selector : used to select one or more elements with class name - using . symbol
+   - Group selector : style multiple elements - using ,
+
+5. Combinators : These are special symbols and characters used to define the relationship between html elements. They help you target HTML Elements to style based on their position and relationship in html Structure   
+
+         Combinators                             Symbol                                Meaning 
+------------------------------      -------------------------------     ------------------------------------------------------
+1. Descendant Combinators                         (space)                     used to target and style all Descendants of parent tag
+
+2. Child                                            >                         used to select a direct child
+
+3. Adjacent Sibling                                 +                         used to select immediate Sibling
+
+4. General Sibling                                  ~                          used to select all following Sibling
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+6.Box model - Every HTML Elements is displayed as a rectangular box, it consists of content,Padding, border, margin which together determines the total size and space occupy by the html elements.Understanding box model helps to control the size and spacing of elements
+  
+   - Content - actual information inside the element
+   - Padding - space between content and border
+   - Border  - surrounds content and Padding
+   - Margin  - Space outside the border
+
+7. Display in CSS
+ - Block - starts on a new line and allows width and height
+ - inline - starts on same line and does not allow width and height
+ - inline-block - starts on a same line and allows height and width
+ - none - completely hides the element, it does not take any space in webpage
+ - flex - flexible layout (row / column)
+        - Container / Parent elements (used to contain items dispalyed as flex)
+        - flex items (items containing in the container tag)
+        - Properties of flexbox
+           - Direction : flex Direction
+           - align items horizontally - Justify-content
+           - align items vertically - align-items
+           - spacing : gap 
+           - wrap : flex-wrap
+ - Grid - used to layout items in 2 dimensional (row and column)
+         - Container / Parent elements (used to contain items dispalyed as grid) 
+         - grid items (items containing in the container tag)
+      - Grid properties :
+        - Define column : grid-template column, flexible column use fr(fraction of available unit) 
+        - Define Row : grid-template-row
+        - space between rows and column : gap
+        - align whole grid horizontally : Justify-content
+        - align whole grid vertically : align-content
+
+
+8.      Position
+--------------------    
+   Values : Top, right. bottom, left
+- Static : static is the default position of every html elements, it appears on the normal document flow
+- Fixed : A fixed element is positioned relative to the browser window, it stays in the same postion even the page is scrolled
+- Sticky : A sticky element behaves like static until a specified scroll position reaches, after that it behaves like fixed
+- Relative : A Relative element stays in a normal document flow, but can be moved from its original position using top, right, left, bottom
+- Absolute : An Absolute element is removed from normal document flow,it is positioned relative to its nearest positioned parent. if no positioned parent exists, then it is positioned relative to the entire webpage
+    
+ Z-Index : it is a property controls the stacking order of overlapping elements in a webpage, when two or more elements overlaps, Z-index decides which element appears infront and which appears behind
+
+
+9.Media Query : It is a CSS Technique used to make a website responsive by applying different styles based on screensize, device type or screen orientation
+Responsive : A website adjusts automatically to different screen size is called a responsive website
+
+Syntax : @media(conditon){
+  selector{
+  property: value
+  }
+}
+
+- min-width && max-width
+- Break out points
+ - Mobile : up to 480px
+ - Tablet : 481px - 768px
+ - Laptop : 768px - 1024px
+ - Desktop : 1025px - 1200px
+
+10. Colors and units
+
+- CSS Colors
+ 1. Color name
+ 2. RGB Color - Red, Green, Blue
+     rgb(0, 0, 0) - value varies from 25
+ 3. RGBA - RGB With Alpha (opacity)    
+       rgba(0,0,0,0.5)
+       Alpha value varies from 0 to 1
+       0 - Full transparent
+       0.5 - 50% transparent
+       1 - Fully visible
+ 4. HEX Color
+   Hexadecimal colors start with #
+   syntax : rgb(19, 54, 66)  
+ 5. HSL : Hue, Saturation, Lightness  
+
+ - CSS units - These defines the soze of elements such as width, height, margin, padding, fontsize and spacing
+  - Absolute units
+    eg : px, in, cm
+  - Relative Units - These value depends on another value
+    - Percentage : Relative to the parent element
+    eg: width:50%, if the parent is 400px then width = 200px
+    - rem : relative to the root (html) font size
+      eg: html{
+        fontsize : 16px
+      }
+     h1{
+      fontsize:2 rem
+     }
+    Result : 2*16 = 32px
+    - em : Relative to the parent fontsize
+    eg: parent- fontsize:20px
+    child - fontsize:2em
+    Result : 2*20 = 400px
+
+    - vH - Viewport height
+      1vh : 1% of browsers height
+    - vw - viewport width  
+     1vw : 1% of browsers width
+       if the browser width is 1000px then 50vw = 500px
+    - fr (fraction unit) - fraction of avaliable space (only uses in CSS grid)
+
+11. Pseudo-class  : it is a special keyword added to css selector to define a special state of an HTML Element
+  in simple words , it allows us to apply css when an element is in a particular conditon
+    eg: hover, active, visited, checked etc
+     syntax : selector:Pseudo-class{
+      property:value
+     }
+12. Box-shadow : syntax-box-shadow:horizontal-offset vertical-offset blur-radius color
+
+13. Keyframes : it is a CSS Rule used to define different stages of an element it tells the browser how an element should change from the beginning to the end  
+
+  syntax : @Keyframes Function-name{
+    0%{
+      property:value
+    }
+    100%{
+      property:value
+    }
+  }
+
+
+             GIT & GITHUB
+-----------------------------------------------
+Git - It is a version control system
+    - version control means keeping track of changes made to project
+    - track changes in the code
+    - save different versions of the code
+    - working with other developers
+    - restore old versions if something goes wrong
+
+Repository : it is a simply a project folder that Git manages
+commit : it is a saved snapshot of your project at a specific point of time
+
+Github : it is a cloud platform that stores git repositories online, where git projects are stored, shared and collabarated
+
+BASIC GIT COMMANDS
+------------------
+git --version : check if git is installed
+git status : show the current status of the repository
+git init : initialize a new git Repository
+git add . : stage all changes
+git commit -m "message" : save a snapshot of staged changes
+{
+  git remote add origin url : Link a local repository to Github
+  git push -u origin main : upload code to github and set upstream
+}
+Git Push : upload new commits
+
+
+                BOOTSTRAP
+----------------------------------------
+BOOTSTRAP is a free open source, CSS Framework used to build responsive and mobile friendly websites 
+    - it is a collection of ready-made css and javascript files that help us design websites
+
+Common Styling Classes -
+  - Colors : Danger, success, warning, light, dark, info, primary, secondary
+  - text : text-color
+  - Background color : bg-color
+  - width : w-25/50/75/100
+  - Container tags : container / container-fluid
+  - margin : m/mt/mb/me/ms/mx/my - 1/2/3/4/5
+  - padding : p/pt/pb/ps/pe/px/py - 1/2/3/4/5
+  - button : btn btn-color
+  - Font size : fs-1/2/3/4/5
+  - text align : text-center/start/end
+  - flex : d-flex  justify-content-center flex-column align-items-center
+  - Grid : row and col
+  - img : img-fluid
+
+Bootstrap Breakpoints
+ 
+Breakpoints                        class                             width
+--------------        ---------------------------       ----------------------------
+- small                            sm                                >=576px
+
+- medium                           md                                >=768px
+
+- large                            lg                                >=992px
+
+- extra large                      xl                                >=1200px
+
+- extra extra large               xxl                                >=1400px
+
+
+                      TAILWIND CSS
+----------------------------------------------------------
+TAILWIND CSS is a open source utility-first class Framework that hepls us design websites faster by using small readymade css classes directly to our HTML          
+
+Common classes - 
+
+   - Color : bg-orange-900, text-black/white
+   - Margin and Padding : ms,me,mt,mb,my,mx  & ps,pe,pt,pb,py,px
+           value 1 = 4px or 0.5 rem
+   - fontsize : text-sm/lg/xl
+   - text-bold : font-bold        
+   - flex box : flex, flex-col, justify-center, items-center, gap
+   - Grid : grid, grid-rows-number, grid-cols-<number>
+   - width : w-full, w-<number>
+   - height : h-<number>, h-screen, h-full
+   - hover : hover:style-classname
+   - Responsive classes : sm,md,lg,xl , responive-class:style-classname 
